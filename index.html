@@ -9,9 +9,11 @@
 <body>
   <header class="top">
     <h1>Магазин</h1>
-    <nav>
+    <nav class="top">
       <button type="button" id="btn-catalog">Каталог</button>
       <button type="button" id="btn-favs">Избранное (0)</button>
+      <button type="button" id="btn-create">Создать</button>
+      <div id="auth" class="top"></div>
     </nav>
   </header>
   <main>
@@ -24,6 +26,7 @@
     <p id="status"></p>
     <div id="catalog" class="grid"></div>
     <div id="detail"></div>
+    <div id="panel"></div>
   </main>
   <script type="module" src="./js/main.js"></script>
 </body>
