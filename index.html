@@ -7,10 +7,20 @@
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <header>
+  <header class="top">
     <h1>Магазин</h1>
+    <nav>
+      <button type="button" id="btn-catalog">Каталог</button>
+      <button type="button" id="btn-favs">Избранное (0)</button>
+    </nav>
   </header>
   <main>
+    <div id="filters" class="row">
+      <input type="search" id="search" placeholder="Поиск...">
+      <select id="category">
+        <option value="">Все категории</option>
+      </select>
+    </div>
     <p id="status"></p>
     <div id="catalog" class="grid"></div>
     <div id="detail"></div>
