@@ -1,17 +1,47 @@
-import { getProducts } from "./api.js";
+import { getProducts, getProduct } from "./api.js"
+import { cleanProduct } from "./data.js"
+import { showCatalog, showDetail } from "./ui.js"
 
-const statusEl = document.querySelector("#status");
-const catalogEl = document.querySelector("#catalog");
+const statusEl = document.querySelector("#status")
+const catalogEl = document.querySelector("#catalog")
+const detailEl = document.querySelector("#detail")
 
-async function start() {
+async function openCard(id) {
+  catalogEl.hidden = true;
+  statusEl.textContent = "Загрузка карточки..."
   try {
-    const data = await getProducts(30);
-    const list = data.products || [];
-    statusEl.textContent = `Загружено: ${list.length}`;
-    catalogEl.innerHTML = list.map((item) => `<p>${item.title || "Без названия"} — ${item.price ?? 0}</p>`).join("");
+    const raw = await getProduct(id);
+    statusEl.textContent = ""
+    showDetail(detailEl, raw ? cleanProduct(raw) : null);
   } catch (err) {
-    statusEl.textContent = err.message;
+    statusEl.textContent = err.message
+    showDetail(detailEl, null)
   }
 }
 
-start();
+catalogEl.addEventListener("click", (e) => {
+  const card = e.target.closest(".card")
+  if (card) openCard(card.dataset.id)
+})
+
+detailEl.addEventListener("click", (e) => {
+  if (e.target.id === "back-btn") {
+    detailEl.innerHTML = ""
+    catalogEl.hidden = false
+    statusEl.textContent = ""
+  }
+})
+
+async function start() {
+  statusEl.textContent = "Загрузка..."
+  try {
+    const data = await getProducts(30);
+    const items = (data.products || []).map(cleanProduct)
+    statusEl.textContent = `Показано: ${items.length}`
+    showCatalog(catalogEl, items)
+  } catch (err) {
+    statusEl.textContent = err.message
+  }
+}
+
+start()
